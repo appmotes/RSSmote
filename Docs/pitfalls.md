@@ -194,6 +194,20 @@ sidebar's status text ("Today at 12:37 PM · 64 feeds") sat in one beside the st
 joined the gear (D31), with no ellipsis. Text that must stop short of its neighbours goes in a `Grid` with a `*`
 column. Measured with `Aa_opens_the_text_size_popover_and_the_list_grows_as_its_slider_moves`.
 
+**L17 — A newer SDK without the net10 wasm workload builds a browser app that never starts.** Avalonia sets
+`WasmBuildNative`, which relinks `dotnet.native.wasm` with Skia and HarfBuzz. SDK 11.0.100 building `net10.0-browser`
+with no wasm workload skipped the relink with only a warning ("native references won't be linked in"), shipped the
+stock 3 MB `dotnet.native.wasm`, and the page stayed on the splash: the console showed a `TypeInitialization` error
+for `SkiaSharp.SKImageInfo`. `global.json` pins the 10 SDK; under it the relinked file is 7.4 MB. Check the
+`dotnet.native.*.wasm` size in `artifacts/web` after changing SDK or workloads.
+
+**L18 — The article's iframe takes the browser's default border.** `NativeWebView` in a browser is an `<iframe>` in
+`div.avalonia-native-host`, and nothing in the adapter clears the user-agent style: the iframe drew `2px inset` in the
+page's ink colour, a dark frame on the article's top and left edges. It looks like a focus ring but is there without
+focus (measured: `document.activeElement` was not the iframe). `app.css` sets `border: 0` on
+`.avalonia-native-host iframe`; measured in the in-app browser, the computed `borderWidth` went from `2px` to `0px`
+and the frame went with it.
+
 **P30 — An automated browser's typing never reaches a `TextBox`.** Avalonia in a browser reads text from the
 `beforeinput` and `input` events of its hidden `<input class="avalonia-input-element">`. A test driver that sends key
 events (CDP `Input.dispatchKeyEvent`, or inserting text into that input) changes the input's value and fires

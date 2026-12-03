@@ -268,6 +268,7 @@ a file whose name carries its content hash (`_framework/name.<10 characters>.ext
 else is `no-cache`, so a new deploy reaches every device on its next load. `build/run-local.sh` publishes the app and
 runs the server on port 5000 (`--lan` for a phone on the same network); `build/publish.sh [rid]` writes
 `artifacts/server`; the `Dockerfile` builds both (the SDK image needs `wasm-tools`) and keeps the library in `/data`.
+`global.json` pins the 10 SDK, the one the `wasm-tools` workload is installed for (L17).
 A server reached from outside belongs behind a reverse proxy with HTTPS, so the cookie is `Secure`.
 
 

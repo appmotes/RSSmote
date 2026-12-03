@@ -13,6 +13,8 @@
         <Setter Property="MinHeight" Value="0" />
         <Setter Property="Background" Value="Transparent" />
         <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+        <!-- The selection tint marks the keyboard position; no focus ring on top of it. -->
+        <Setter Property="FocusAdorner" Value="{x:Null}" />
     </Style>
     <Style Selector="ListBox.sidebar > ListBoxItem /template/ ContentPresenter#PART_ContentPresenter">
         <Setter Property="Margin" Value="{StaticResource Thickness.SidebarRow.Inset}" />

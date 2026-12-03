@@ -14,7 +14,8 @@ hairlines (1 px). Chrome icons sit directly on their surface, borderless, in 28 
 segment, the smart-stream icon, links, the starred mark, the focus ring, the primary button and the selected chip.
 Never body text and never a large background: a selected row is a tint (`Selection.List`), and selected text in a
 field is that tint with ordinary ink. Text on an accent fill is `Ink.OnAccent`; destructive actions use `Ink.Danger`
-(D21).
+(D21). List rows draw no focus ring (`FocusAdorner` null): the selection tint already marks the keyboard's place.
+The article has no frame of its own; it sits in its card (L18).
 
 **D3 — Read state is ink, not decoration.** Unread titles are `Ink.Primary` SemiBold; read titles drop to
 `Ink.Read` Regular. No unread dots.

@@ -22,6 +22,11 @@ html, body {
     inset: 0;
 }
 
+/* The article's iframe (L18): no browser default border. */
+.avalonia-native-host iframe {
+    border: 0;
+}
+
 .splash {
     height: 100%;
     display: flex;
