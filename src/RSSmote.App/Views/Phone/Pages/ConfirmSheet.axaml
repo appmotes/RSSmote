@@ -7,7 +7,7 @@
              AutomaticallyApplySafeAreaPadding="False"
              Background="{DynamicResource Brush.Scrim}"
              NavigationPage.HasNavigationBar="False">
-    <!-- Asks before Remove Feed or Delete Folder (D29): a sheet over a scrim; a tap on the scrim cancels. -->
+    <!-- Asks before Remove Feed, Delete Folder or Sign Out (D29): a sheet over a scrim; a tap on the scrim cancels. -->
     <Panel>
         <Button Classes="phoneScrim" Command="{Binding CloseCommand}" />
         <Border Classes="phoneSheet"

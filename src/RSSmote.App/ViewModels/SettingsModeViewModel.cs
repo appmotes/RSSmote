@@ -218,6 +218,9 @@ public sealed partial class SettingsModeViewModel : ObservableObject, IDisposabl
     });
 
     [RelayCommand]
+    private void SignOut() => Ask(_shell.ConfirmSignOut(), () => { });
+
+    [RelayCommand]
     private void OpenSite(Feed feed) => _shell.OpenSiteCommand.Execute(feed);
 
     [RelayCommand]

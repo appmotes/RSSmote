@@ -258,8 +258,8 @@ server as the folder the page was loaded from (so the app also works under a pat
 relative), and starts `App` with `BrowserStorage` and `AppleKeyboard` from `navigator.platform` (P31). Globalization is
 invariant: no ICU data is downloaded, and dates format the same in every browser. `SessionView` asks
 `GET /api/session`: signed in, it opens a `RemoteSession` and shows `MainView`; otherwise `SignInView`. A 401 anywhere
-closes the session and asks for the key again. `Avalonia.Controls.WebView` shows the article in an
-`<iframe srcdoc>`, and `article.js` posts to the app around it with `parent.postMessage`. The iframe is a DOM element
+closes the session and asks for the key again; so does Settings › Sign Out, after `POST /api/logout` drops the cookie.
+`Avalonia.Controls.WebView` shows the article in an `<iframe srcdoc>`, and `article.js` posts to the app around it with `parent.postMessage`. The iframe is a DOM element
 over the canvas, so it covers anything drawn over it (L9).
 
 **A24 — Hosting and running.** The server serves the published browser app from `RSSMOTE_WEB_DIR` or `wwwroot` beside

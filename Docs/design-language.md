@@ -355,9 +355,10 @@ where the sheet begins (P29).
 
 **D27 — Settings are plain pushed pages.** The Settings root lists Feeds (Add Feed, Manage Feeds, Import Feeds,
 Export Feeds), Display (Appearance, Text, D31), Articles (Read when opened, Newest first, Group by date, Hide empty feeds as
-switches) and Refresh (interval, after how many days unread articles are marked read, and how long read articles are
-kept, as pickers), then the version with the app icon (D13). Every row that opens a page has a
-chevron; pages have a back button and a centred title, no large title.
+switches), Refresh (interval, after how many days unread articles are marked read, and how long read articles are
+kept, as pickers) and Device (Sign Out…, asked in the confirm sheet, D29), then the version with the app icon (D13).
+Every row that opens a page has a chevron; a row that acts, as Sign Out does, has none. Pages have a back button and a
+centred title, no large title.
 - Appearance: Mode (Automatic, Light, Dark), then the light and the dark palettes as rows with a swatch (`Bg.Article`
   with an `Accent` dot) and a check, then the favicon switches. Choosing a palette follows D22.
 - Manage Feeds: one group per folder (with Edit) and one for feeds without a folder; each feed shows its host, or its
@@ -411,8 +412,8 @@ menus and the gear (`Icon.Settings`) in the sidebar's status bar turn the whole 
 place on both form factors, with the phone's pages and view-models (D27), and nothing floats over the article's
 iframe (L9).
 - The left column is as wide as the sidebar, on the canvas, with a hairline on its right, and holds only the menu:
-  "Settings" (`largeTitle`), then Feeds (Add Feed, Manage Feeds, Import Feeds, Export Feeds), Display (Appearance, Text) and
-  Reading (Articles & Refresh), 32 pt items with a 15 pt icon. The chosen item is raised like a selected sidebar row
+  "Settings" (`largeTitle`), then Feeds (Add Feed, Manage Feeds, Import Feeds, Export Feeds), Display (Appearance, Text),
+  Reading (Articles & Refresh) and Device (Sign Out…, which asks first and opens no page), 32 pt items with a 15 pt icon. The chosen item is raised like a selected sidebar row
   (`Selection.Sidebar`, `BoxShadows.Raised`). At the foot sit "‹ Back to Feeds" on the accent (40 pt, `Ink.OnAccent`)
   and the version with the app icon (D13). No feeds and no streams.
 - The right side has no back links but the one below: 8 pt of canvas, then a 44 pt bar with the page's title centred (`listTitle`) and

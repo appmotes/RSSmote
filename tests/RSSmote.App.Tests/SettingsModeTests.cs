@@ -147,6 +147,23 @@ public sealed class SettingsModeTests : IDisposable
     }
 
     [Fact]
+    public void Sign_out_asks_first_and_only_then_asks_the_session_to_sign_out()
+    {
+        var mode = Open();
+        var requested = 0;
+        _f.Shell.SignOutRequested += (_, _) => requested++;
+
+        mode.SignOutCommand.Execute(null);
+        var confirm = Assert.IsType<ConfirmViewModel>(mode.Confirm);
+        Assert.Equal(("Sign Out?", "Sign Out"), (confirm.Title, confirm.ActionTitle));
+        Assert.Equal(0, requested);
+
+        confirm.ConfirmCommand.Execute(null);
+        Assert.Equal(1, requested);
+        Assert.False(mode.IsConfirming);
+    }
+
+    [Fact]
     public void Cancelling_the_question_keeps_the_feed_and_its_page()
     {
         var mode = Open(SettingsSection.ManageFeeds);

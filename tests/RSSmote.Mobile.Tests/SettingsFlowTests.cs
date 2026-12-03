@@ -102,6 +102,24 @@ public class SettingsFlowTests
         f.Dispose();
     }
 
+    [AvaloniaFact]
+    public void Sign_Out_asks_in_the_sheet_before_the_session_signs_out()
+    {
+        var (f, shell, window) = Open("Sand");
+        var requested = 0;
+        f.Shell.SignOutRequested += (_, _) => requested++;
+
+        Click(shell, "Sign Out…");
+        var sheet = Assert.IsType<ConfirmSheet>(shell.ModalStack[^1]);
+        Assert.Equal(0, requested);
+
+        Click(sheet, "Sign Out");
+        Assert.Equal(1, requested);
+        Assert.Empty(shell.ModalStack);
+        window.Close();
+        f.Dispose();
+    }
+
     [AvaloniaTheory]
     [InlineData("Sand")]
     [InlineData("Ember")]

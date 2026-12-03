@@ -95,10 +95,25 @@ public sealed class SessionView : UserControl
         _shell = new ShellViewModel(session.Library, session.Settings, session.Refresher, session.Finder,
             new StorageFilePicker(Top), new ImageCache(_http, ImageCache.ThroughServer), new TopLevelLauncher(Top),
             new AvaloniaUiDispatcher(), TimeProvider.System);
+        _shell.SignOutRequested += async (_, _) => await SignOutAsync();
         Content = new MainView
         {
             DataContext = _shell,
         };
+    }
+
+    /// <summary>Only the server can drop the cookie: unreached, it stays, and the next load signs the device in again.</summary>
+    private async Task SignOutAsync()
+    {
+        try
+        {
+            await _api.SignOutAsync();
+            ShowSignIn(null);
+        }
+        catch (Exception e) when (e is HttpRequestException or TaskCanceledException)
+        {
+            ShowSignIn(SignInViewModel.Unreachable);
+        }
     }
 
     private void Close()

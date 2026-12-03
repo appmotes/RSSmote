@@ -88,6 +88,14 @@
                                 <TextBlock Text="Articles &amp; Refresh" VerticalAlignment="Center" />
                             </StackPanel>
                         </Button>
+
+                        <TextBlock Classes="settingsMenuSection" Text="Device" />
+                        <Button Classes="settingsMenu" Command="{Binding SignOutCommand}">
+                            <StackPanel Orientation="Horizontal" Spacing="10">
+                                <c:Icon Data="{StaticResource Icon.LogOut}" />
+                                <TextBlock Text="Sign Out…" VerticalAlignment="Center" />
+                            </StackPanel>
+                        </Button>
                     </StackPanel>
                 </ScrollViewer>
             </DockPanel>

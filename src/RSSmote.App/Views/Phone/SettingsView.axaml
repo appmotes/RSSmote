@@ -4,7 +4,7 @@
              xmlns:vm="using:RSSmote.App.ViewModels"
              x:Class="RSSmote.App.Views.Phone.SettingsView"
              x:DataType="vm:ShellViewModel">
-    <!-- The Settings root (D27): Feeds, Display, Articles and Refresh as cards, then the version. -->
+    <!-- The Settings root (D27): Feeds, Display, Articles, Refresh and Device as cards, then the version. -->
     <ScrollViewer>
         <StackPanel Margin="0,0,0,24">
             <Border Height="{StaticResource Size.Phone.TopBar}" />
@@ -161,6 +161,18 @@
                         </Button>
                     </Border>
                 </StackPanel>
+            </Border>
+
+            <TextBlock Classes="phoneGroup" Text="Device" />
+            <Border Classes="phoneCard">
+                <Border Classes="phoneRowLine last">
+                    <Button Classes="phoneRow" Click="OnSignOutClick">
+                        <Grid ColumnDefinitions="Auto,*" ColumnSpacing="12">
+                            <c:Icon Classes="lead" Data="{StaticResource Icon.LogOut}" />
+                            <TextBlock Grid.Column="1" Text="Sign Out…" VerticalAlignment="Center" />
+                        </Grid>
+                    </Button>
+                </Border>
             </Border>
             <StackPanel Orientation="Horizontal" Spacing="8" Margin="28,14,28,0">
                 <Image Source="avares://RSSmote.App/Assets/AppIcon/AppIcon.png" Width="{StaticResource Size.Phone.Icon}"

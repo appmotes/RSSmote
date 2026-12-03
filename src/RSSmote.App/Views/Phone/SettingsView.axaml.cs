@@ -55,6 +55,14 @@ public partial class SettingsView : UserControl
         }
     }
 
+    private void OnSignOutClick(object? sender, RoutedEventArgs e)
+    {
+        if (Shell is { ViewModel: { } vm } shell)
+        {
+            _ = shell.ConfirmAsync(vm.ConfirmSignOut());
+        }
+    }
+
     private void OnTextClick(object? sender, RoutedEventArgs e)
     {
         if (Shell is { ViewModel: { } vm } shell)

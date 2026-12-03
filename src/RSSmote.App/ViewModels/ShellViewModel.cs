@@ -427,6 +427,19 @@ public sealed partial class ShellViewModel : ObservableObject, IDisposable
         "Delete Folder",
         () => _store.DeleteFolderAsync(folder.Id, deleteFeeds: false));
 
+    /// <summary>The reader confirmed Sign Out; whoever holds the session signs this device out.</summary>
+    public event EventHandler? SignOutRequested;
+
+    public ConfirmViewModel ConfirmSignOut() => new(
+        "Sign Out?",
+        "This device asks for the key again. The library stays on the server.",
+        "Sign Out",
+        () =>
+        {
+            SignOutRequested?.Invoke(this, EventArgs.Empty);
+            return Task.CompletedTask;
+        });
+
     /// <summary>Deletes the feed and all its articles, starred ones too, for good (A14).</summary>
     public ConfirmViewModel ConfirmRemoveFeed(Feed feed) => new(
         $"Remove “{feed.Title}”?",
