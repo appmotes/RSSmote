@@ -20,7 +20,7 @@ article you are reading. A small server keeps your feeds and articles in one SQL
 app to your browser. There is one key and no accounts: whoever has the key reads the library, from as many devices as
 they like, and what is read on one is read on all of them.
 
-Built with .NET 10, ASP.NET Core and [Avalonia](https://avaloniaui.net) 12, which runs in the browser as WebAssembly. Only free components with MIT or similar licences; see
+Built with .NET 11, ASP.NET Core and [Avalonia](https://avaloniaui.net) 12, which runs in the browser as WebAssembly. Only free components with MIT or similar licences; see
 [Docs/dependencies.md](Docs/dependencies.md).
 
 ## What it does
@@ -126,7 +126,7 @@ is [Inter](https://rsms.me/inter/) in every browser, and the icons are [Lucide](
 
 ## Run it
 
-Requires the [.NET 10 SDK](https://dotnet.microsoft.com/download). Pick a key of at least 12 characters: it is the only
+Requires the [.NET 11 SDK](https://dotnet.microsoft.com/download). Pick a key of at least 12 characters: it is the only
 thing that signs a device in.
 
 **On this machine:**

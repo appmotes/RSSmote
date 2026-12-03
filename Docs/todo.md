@@ -66,3 +66,9 @@ Safari loads a new deploy.
 
 **W8 — Install as an app.** A web manifest and a service worker would let the phone keep RSSmote on its home screen
 as a standalone app, with its own icon sizes. Today `index.html` names `icon.png` as the touch icon only.
+
+**W9 — Move the tests to xUnit 4.** Avalonia.Headless.XUnit 12.2.1 is built against xUnit 3.2. Under xunit.v3 4.0.3
+every `[AvaloniaFact]` fails in discovery with a `MissingMethodException` on `TestIntrospectionHelper.GetTestCaseDetails`,
+so the tests stay on 3.2.2. xUnit 4 also needs `dotnet test` on Microsoft.Testing.Platform (`"test": { "runner":
+"Microsoft.Testing.Platform" }` in `global.json`). Done when a headless release targets xUnit 4 and all six test
+projects pass on it.

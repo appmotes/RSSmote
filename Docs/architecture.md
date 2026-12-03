@@ -6,7 +6,7 @@ How the app is put together. Ids are append-only (see CLAUDE.md).
 
 ```
 RSSmote.slnx
-Directory.Build.props        net10.0, Nullable, implicit usings, warnings as errors in Release
+Directory.Build.props        net11.0, Nullable, implicit usings, warnings as errors in Release
 Directory.Packages.props     central package versions (see dependencies.md)
 NuGet.config                 nuget.org only
 Dockerfile                   the server with the browser app beside it (A24)
@@ -253,7 +253,7 @@ hides the list on the phone's root and shows the selected stream on the desktop.
 events only while attached, so one left behind no longer pushes pages. A tablet in portrait is below 900 and gets the
 phone stack (W3).
 
-**A23 — The browser head.** `RSSmote.Browser` (`net10.0-browser`, Avalonia.Browser) imports `interop.js`, takes the
+**A23 — The browser head.** `RSSmote.Browser` (`net11.0-browser`, Avalonia.Browser) imports `interop.js`, takes the
 server as the folder the page was loaded from (so the app also works under a path behind a proxy; every API path is
 relative), and starts `App` with `BrowserStorage` and `AppleKeyboard` from `navigator.platform` (P31). Globalization is
 invariant: no ICU data is downloaded, and dates format the same in every browser. `SessionView` asks
@@ -268,7 +268,7 @@ a file whose name carries its content hash (`_framework/name.<10 characters>.ext
 else is `no-cache`, so a new deploy reaches every device on its next load. `build/run-local.sh` publishes the app and
 runs the server on port 5000 (`--lan` for a phone on the same network); `build/publish.sh [rid]` writes
 `artifacts/server`; the `Dockerfile` builds both (the SDK image needs `wasm-tools`) and keeps the library in `/data`.
-`global.json` pins the 10 SDK, the one the `wasm-tools` workload is installed for (L17).
+`global.json` pins the 11 SDK; the `wasm-tools` workload must be installed for that SDK (L17).
 A server reached from outside belongs behind a reverse proxy with HTTPS, so the cookie is `Secure`.
 
 

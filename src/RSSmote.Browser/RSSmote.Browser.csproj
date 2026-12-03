@@ -1,10 +1,14 @@
 <Project Sdk="Microsoft.NET.Sdk.WebAssembly">
   <PropertyGroup>
-    <TargetFramework>net10.0-browser</TargetFramework>
+    <TargetFramework>net11.0-browser</TargetFramework>
     <OutputType>Exe</OutputType>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
     <!-- Dates and numbers format the same in every browser, and no ICU data is downloaded (A23). -->
     <InvariantGlobalization>true</InvariantGlobalization>
+    <!-- No pdb for the head: under a path whose case differs from the disk's, the wasm pack cannot find it (L19). -->
+    <DebugType>none</DebugType>
+    <!-- Avalonia.Controls.WebView adds _framework/av-webview.mjs, the article iframe's module, only under this flag (L20). -->
+    <ShouldIncludeAvaloniaStaticAssets>True</ShouldIncludeAvaloniaStaticAssets>
   </PropertyGroup>
   <ItemGroup>
     <ProjectReference Include="..\RSSmote.App\RSSmote.App.csproj" />

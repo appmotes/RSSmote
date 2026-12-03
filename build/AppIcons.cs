@@ -28,7 +28,11 @@ byte[] Png(int size)
     using var surface = SKSurface.Create(info);
     var canvas = surface.Canvas;
     canvas.Clear(SKColors.Transparent);
-    using var paint = new SKPaint { IsAntialias = true, Color = background };
+    using var paint = new SKPaint
+    {
+        IsAntialias = true,
+        Color = background,
+    };
     canvas.Scale(size / side);
     var radius = Num((string)rect.Attribute("rx")!);
     canvas.DrawRoundRect(0, 0, side, side, radius, radius, paint);
@@ -39,14 +43,20 @@ byte[] Png(int size)
         var alpha = (byte)Math.Round(255 * Num(Style(element, "opacity") ?? "1"));
         if (Style(element, "fill") is { } fill and not "none")
         {
-            using var filled = new SKPaint { IsAntialias = true, Color = SKColor.Parse(fill).WithAlpha(alpha) };
+            using var filled = new SKPaint
+            {
+                IsAntialias = true,
+                Color = SKColor.Parse(fill).WithAlpha(alpha),
+            };
             canvas.DrawPath(path, filled);
         }
         if (Style(element, "stroke") is { } stroke and not "none")
         {
             using var stroked = new SKPaint
             {
-                IsAntialias = true, Style = SKPaintStyle.Stroke, Color = SKColor.Parse(stroke).WithAlpha(alpha),
+                IsAntialias = true,
+                Style = SKPaintStyle.Stroke,
+                Color = SKColor.Parse(stroke).WithAlpha(alpha),
                 StrokeWidth = Num(Style(element, "stroke-width") ?? "1"),
                 StrokeCap = Style(element, "stroke-linecap") == "round" ? SKStrokeCap.Round : SKStrokeCap.Butt,
                 StrokeJoin = SKStrokeJoin.Round,

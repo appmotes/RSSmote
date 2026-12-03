@@ -1,6 +1,6 @@
 # RSSmote — working notes for Claude
 
-RSSmote is a self-hosted RSS reader: an ASP.NET Core server (.NET 10) that keeps one library behind a single key,
+RSSmote is a self-hosted RSS reader: an ASP.NET Core server (.NET 11) that keeps one library behind a single key,
 and an Avalonia 12 app that runs in the browser as WebAssembly, with desktop columns and a phone stack (A22).
 It is distributed as source, so every dependency must be free and permissively licensed (see
 `Docs/dependencies.md`), and no code may reference other products by name. The one exception is a protocol string a

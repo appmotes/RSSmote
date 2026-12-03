@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # The server with the browser app beside it, ready to copy to a machine (A24), in artifacts/server.
-#   build/publish.sh               needs the .NET 10 ASP.NET Core runtime where it runs
+#   build/publish.sh               needs the .NET 11 ASP.NET Core runtime where it runs
 #   build/publish.sh linux-x64     brings its own runtime, for that platform
 # Run it there with RSSMOTE_KEY set: dotnet RSSmote.Server.dll, or ./RSSmote.Server when self-contained.
 source "$(dirname "${BASH_SOURCE[0]}")/common.sh"

@@ -20,7 +20,7 @@ du læser. En lille server gemmer dine feeds og artikler i én SQLite-fil, opdat
 browser. Der er én nøgle og ingen konti: den, der har nøglen, læser biblioteket fra så mange enheder, de vil, og det,
 der er læst på én, er læst på dem alle.
 
-Bygget i .NET 10, ASP.NET Core og [Avalonia](https://avaloniaui.net) 12, som kører i browseren som WebAssembly. Kun gratis komponenter med MIT- eller lignende licenser;
+Bygget i .NET 11, ASP.NET Core og [Avalonia](https://avaloniaui.net) 12, som kører i browseren som WebAssembly. Kun gratis komponenter med MIT- eller lignende licenser;
 se [Docs/dependencies.md](Docs/dependencies.md).
 
 ## Hvad den kan
@@ -124,7 +124,7 @@ kontrastkrav (WCAG 2) for tekst, links og knapper, og en test måler dem direkte
 
 ## Kør den
 
-Kræver [.NET 10 SDK](https://dotnet.microsoft.com/download). Vælg en nøgle på mindst 12 tegn: det er det eneste, der
+Kræver [.NET 11 SDK](https://dotnet.microsoft.com/download). Vælg en nøgle på mindst 12 tegn: det er det eneste, der
 logger en enhed ind.
 
 **På denne maskine:**
